@@ -1,0 +1,582 @@
+/* =====================================================================
+   Asif & Sayma Akter — Royal Bangladeshi Biye Bari Wedding Invitation
+   Pure CSS3 • 60fps GPU-Accelerated Animations
+   ===================================================================== */
+
+:root {
+  --maroon: #6B0F1A;
+  --crimson: #8B0000;
+  --gold: #D4AF37;
+  --gold-light: #FFF0A5;
+  --ivory: #FFF8EC;
+  --brown: #3B2A20;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  background-color: var(--ivory);
+  color: var(--brown);
+  margin: 0;
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-heading {
+  font-family: 'Cinzel', serif;
+}
+
+/* Gold Shimmer Text */
+.gold-shimmer {
+  background: linear-gradient(110deg, #9b7312 0%, #D4AF37 25%, #FFF2A6 50%, #D4AF37 75%, #9b7312 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerFlow 4s linear infinite;
+}
+
+@keyframes shimmerFlow {
+  0% { background-position: 220% center; }
+  100% { background-position: -220% center; }
+}
+
+/* =====================================================================
+   1. AUTOMATIC OPENING PRELOADER (CARD -> WEDDING GATE)
+   ===================================================================== */
+#preloader-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+  pointer-events: all;
+  overflow: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#preloader-stage.preloader-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Grand Bangladeshi Wedding Gate Doors */
+.biye-gate {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    repeating-linear-gradient(90deg, rgba(212, 175, 55, 0.08) 0px, rgba(212, 175, 55, 0.08) 2px, transparent 2px, transparent 28px),
+    linear-gradient(135deg, #520811 0%, #7B0D1B 50%, #3E050C 100%);
+  border: 4px solid var(--gold);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 10;
+}
+
+.biye-gate-left {
+  left: 0;
+  border-right: 3px solid var(--gold);
+}
+
+.biye-gate-right {
+  right: 0;
+  border-left: 3px solid var(--gold);
+}
+
+#preloader-stage.gates-open .biye-gate-left {
+  transform: translateX(-102%);
+}
+
+#preloader-stage.gates-open .biye-gate-right {
+  transform: translateX(102%);
+}
+
+/* Top Marigold & Rose Garland Trim on Preloader Gate */
+.gate-garland-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background:
+    radial-gradient(circle at 18px 14px, #FF9900 11px, transparent 12px),
+    radial-gradient(circle at 46px 18px, #E11D48 10px, transparent 11px),
+    radial-gradient(circle at 74px 14px, #FFB703 11px, transparent 12px);
+  background-size: 88px 36px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+}
+
+.gate-arch-panel {
+  width: min(72%, 220px);
+  height: 62%;
+  border: 2px solid rgba(212, 175, 55, 0.75);
+  border-radius: 120px 120px 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.2);
+}
+
+.gate-crest {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  color: var(--gold-light);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Envelope & Card Auto-Open */
+.envelope-preloader {
+  position: relative;
+  z-index: 20;
+  width: min(88vw, 350px);
+  height: 230px;
+  perspective: 1200px;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: transform, opacity;
+}
+
+#preloader-stage.card-fade-out .envelope-preloader {
+  opacity: 0;
+  transform: scale(0.88);
+}
+
+.envelope-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #fffaf0 0%, #f1dfc0 100%);
+  border: 2.5px solid var(--gold);
+  border-radius: 10px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+  transform-style: preserve-3d;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: linear-gradient(180deg, #f9edd5 0%, #e7cda0 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  border-top: 2px solid var(--gold);
+  z-index: 5;
+  transition: transform 0.7s ease-in-out;
+  will-change: transform;
+}
+
+#preloader-stage.card-open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, #f6d365, #b8860b 70%, #7a5805 100%);
+  border: 2px solid #fff3b0;
+  color: var(--maroon);
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 8;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+#preloader-stage.card-open .envelope-wax-seal {
+  transform: translate(-50%, -50%) scale(1.4);
+  opacity: 0;
+}
+
+.envelope-letter {
+  position: absolute;
+  inset: 12% 7%;
+  transform-style: preserve-3d;
+  z-index: 3;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+  will-change: transform;
+}
+
+#preloader-stage.card-open .envelope-letter {
+  transform: translateY(-88px) scale(1.06);
+}
+
+.letter-cover,
+.letter-inside {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  border: 2px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+}
+
+.letter-cover {
+  background: linear-gradient(135deg, #6B0F1A, #45060d);
+  color: var(--gold-light);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  z-index: 2;
+  transition: transform 0.8s ease-in-out 0.8s;
+}
+
+#preloader-stage.card-open .letter-cover {
+  transform: rotateY(-160deg);
+}
+
+.letter-inside {
+  background: var(--ivory);
+  color: var(--maroon);
+  z-index: 1;
+}
+
+.letter-kicker {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+}
+
+.letter-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  margin-top: 4px;
+}
+
+.letter-date {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brown);
+  margin-top: 4px;
+}
+
+/* =====================================================================
+   AMBIENT CANVAS, SILK CURTAINS & BIYE BARI GARLANDS
+   ===================================================================== */
+#ambient-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.silk-curtain {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: clamp(18px, 4.5vw, 58px);
+  z-index: 25;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    #5A0A14 0px,
+    #8B0000 8px,
+    #45050D 16px,
+    #7B0F1B 24px
+  );
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+  animation: curtainFlutter 4.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.silk-curtain-left {
+  left: 0;
+  border-right: 3px solid var(--gold);
+  transform-origin: left center;
+}
+
+.silk-curtain-right {
+  right: 0;
+  border-left: 3px solid var(--gold);
+  transform-origin: right center;
+  animation-delay: -2.2s;
+}
+
+@keyframes curtainFlutter {
+  0% { transform: scaleX(1) skewY(0deg); }
+  50% { transform: scaleX(1.06) skewY(0.6deg); }
+  100% { transform: scaleX(0.96) skewY(-0.4deg); }
+}
+
+.biye-bari-wrapper {
+  position: relative;
+  z-index: 10;
+  padding-left: clamp(18px, 4.5vw, 58px);
+  padding-right: clamp(18px, 4.5vw, 58px);
+}
+
+/* Top Hanging Silk Valance & Marigold/Rose Garlands */
+.top-garland-arch {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.top-silk-valance {
+  height: 22px;
+  background: linear-gradient(180deg, #6B0F1A, #8B0000);
+  border-bottom: 3px solid var(--gold);
+}
+
+.garland-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  width: 100%;
+  height: 54px;
+}
+
+.garland-strand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transform-origin: top center;
+  animation: garlandSway 3.4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes garlandSway {
+  0% { transform: rotate(-3deg); }
+  100% { transform: rotate(3deg); }
+}
+
+.flower-marigold {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFD166, #F97316);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.flower-rose {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FB7185, #BE123C);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================================================================
+   2. HERO ANIMATED WEDDING SCENE (SVG KEYFRAMES)
+   ===================================================================== */
+.scene-twinkle circle {
+  animation: twinklePulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes twinklePulse {
+  0% { opacity: 0.3; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1.25); }
+}
+
+.sway-gentle {
+  transform-origin: 480px 110px;
+  animation: swayGentle 4s ease-in-out infinite alternate;
+}
+
+@keyframes swayGentle {
+  0% { transform: rotate(-1.5deg); }
+  100% { transform: rotate(1.5deg); }
+}
+
+/* Wedding Car Arrival -> Stop -> Loop */
+#wedding-car {
+  animation: carArrive 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes carArrive {
+  0%   { transform: translate(-260px, 275px); opacity: 0; }
+  8%   { opacity: 1; }
+  28%  { transform: translate(30px, 275px); opacity: 1; }
+  88%  { transform: translate(30px, 275px); opacity: 1; }
+  100% { transform: translate(-260px, 275px); opacity: 0; }
+}
+
+/* Groom Steps Out of Car & Walks to Join Bride */
+#scene-groom {
+  animation: groomJoinBride 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes groomJoinBride {
+  0%, 26% { transform: translate(170px, 214px); opacity: 0; }
+  32%     { transform: translate(185px, 214px); opacity: 1; }
+  48%     { transform: translate(445px, 214px); opacity: 1; }
+  90%     { transform: translate(445px, 214px); opacity: 1; }
+  100%    { transform: translate(445px, 214px); opacity: 0; }
+}
+
+/* Children Playing Joyfully */
+.child-play-1 {
+  animation: childBounce 1.5s ease-in-out infinite alternate;
+}
+.child-play-2 {
+  animation: childBounce 1.8s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes childBounce {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+/* Young Guests Running Playfully */
+.young-guest-run {
+  animation: youngRun 7s linear infinite;
+}
+
+@keyframes youngRun {
+  0%   { transform: translateX(180px); }
+  50%  { transform: translateX(730px); }
+  100% { transform: translateX(180px); }
+}
+
+/* Adult Guests Gossiping Gently */
+.crowd-gossip-left {
+  animation: gossipNod 2.8s ease-in-out infinite alternate;
+}
+.crowd-gossip-right {
+  animation: gossipNod 3.1s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes gossipNod {
+  0%   { transform: translateY(0px); }
+  100% { transform: translateY(-3px); }
+}
+
+/* =====================================================================
+   3. ANIMATED PHOTO CARD & FLORAL BORDERS
+   ===================================================================== */
+.floral-photo-card {
+  position: relative;
+  background: linear-gradient(145deg, #ffffff 0%, #fff4e0 100%);
+  border: 3px solid var(--gold);
+  box-shadow: 0 20px 50px -12px rgba(107, 15, 26, 0.28), inset 0 0 0 6px rgba(212, 175, 55, 0.25);
+  animation: floatCard 4.5s ease-in-out infinite;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.floral-photo-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 28px 60px -10px rgba(107, 15, 26, 0.35);
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.floral-corner {
+  position: absolute;
+  font-size: 1.5rem;
+  color: var(--crimson);
+  text-shadow: 0 0 6px rgba(212, 175, 55, 0.65);
+  animation: cornerSpin 6s ease-in-out infinite alternate;
+}
+.floral-tl { top: 8px; left: 10px; }
+.floral-tr { top: 8px; right: 10px; }
+.floral-bl { bottom: 8px; left: 10px; }
+.floral-br { bottom: 8px; right: 10px; }
+
+@keyframes cornerSpin {
+  0%   { transform: rotate(-10deg) scale(1); }
+  100% { transform: rotate(10deg) scale(1.12); }
+}
+
+/* Floral Bordered Section Boxes */
+.floral-border-box {
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2.5px solid var(--gold);
+  box-shadow:
+    0 18px 45px -15px rgba(59, 42, 32, 0.2),
+    inset 0 0 0 6px rgba(255, 248, 236, 0.95),
+    inset 0 0 0 8px rgba(139, 0, 0, 0.15);
+}
+
+/* =====================================================================
+   4. LIVE COUNTDOWN TILES
+   ===================================================================== */
+.countdown-tile {
+  background: linear-gradient(160deg, #6B0F1A 0%, #48070f 100%);
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 14px 8px;
+  box-shadow: 0 10px 25px rgba(107, 15, 26, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.countdown-num {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1.1;
+}
+
+.countdown-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #FFF8EC;
+  margin-top: 4px;
+}
+
+/* =====================================================================
+   6. GOOGLE MAPS ROYAL FRAME
+   ===================================================================== */
+.map-royal-frame {
+  border: 3px solid var(--gold);
+  box-shadow: 0 12px 30px rgba(107, 15, 26, 0.2);
+}
+
+/* Mobile Tuning */
+@media (max-width: 640px) {
+  .garland-row {
+    height: 40px;
+  }
+  .flower-marigold {
+    width: 10px;
+    height: 10px;
+  }
+  .flower-rose {
+    width: 9px;
+    height: 9px;
+  }
+}

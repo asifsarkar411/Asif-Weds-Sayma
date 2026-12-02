@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asif &amp; Sayma Akter — Royal Wedding Invitation</title>
+  <meta name="description" content="You are cordially invited to celebrate the wedding of Asif and Sayma Akter on 17 December 2026 at Mirpur 1 City Mahal Community Center.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#FFF8EC] text-[#3B2A20] antialiased overflow-x-hidden">
+
+  <!-- =========================================================
+       1. AUTOMATIC OPENING PRELOADER (CARD -> WEDDING GATE)
+       ========================================================= -->
+  <div id="preloader-stage" aria-hidden="true">
+    <!-- Step 2: Grand Decorated Bangladeshi Wedding Gate Doors -->
+    <div id="gate-left" class="biye-gate biye-gate-left">
+      <div class="gate-garland-top"></div>
+      <div class="gate-arch-panel">
+        <span class="gate-crest">A &amp; S</span>
+      </div>
+    </div>
+    <div id="gate-right" class="biye-gate biye-gate-right">
+      <div class="gate-garland-top"></div>
+      <div class="gate-arch-panel">
+        <span class="gate-crest">17 Dec</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Royal Invitation Envelope & Card -->
+    <div id="envelope-preloader" class="envelope-preloader">
+      <div class="envelope-box">
+        <div class="envelope-flap"></div>
+        <div class="envelope-letter">
+          <div class="letter-cover">
+            <p class="letter-kicker">Wedding Invitation</p>
+            <h2 class="letter-names">Asif &amp; Sayma</h2>
+          </div>
+          <div class="letter-inside">
+            <p class="letter-kicker">Save the Date</p>
+            <h2 class="letter-names">Asif &amp; Sayma Akter</h2>
+            <p class="letter-date">17 December 2026</p>
+          </div>
+        </div>
+        <div class="envelope-wax-seal">A&amp;S</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Floating Rose Petals & Golden Sparkles -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Royal Red & Gold Silk Curtains Framing Left & Right Edges -->
+  <div class="silk-curtain silk-curtain-left" aria-hidden="true"></div>
+  <div class="silk-curtain silk-curtain-right" aria-hidden="true"></div>
+
+  <!-- Main Biye Bari Gate Framed Page -->
+  <div id="wedding-page" class="biye-bari-wrapper">
+
+    <!-- Top Hanging Marigold & Rose Garlands + Ornamental Arch -->
+    <header class="top-garland-arch" aria-hidden="true">
+      <div class="top-silk-valance"></div>
+      <div class="garland-row" id="top-garland-row"></div>
+    </header>
+
+    <!-- =========================================================
+         2. TOP ANIMATED WEDDING SCENE (HERO SECTION)
+         ========================================================= -->
+    <section id="hero-scene" class="relative pt-14 pb-12 px-4 sm:px-8 text-center">
+      <div class="max-w-5xl mx-auto">
+        <p class="uppercase tracking-[0.35em] text-xs sm:text-sm font-semibold text-[#8B0000] mb-2">
+          With Joy &amp; Blessings
+        </p>
+
+        <!-- Couple Names -->
+        <div class="my-3">
+          <p class="text-xs uppercase tracking-[0.25em] text-[#7A542E] font-semibold">
+            Groom: <span class="text-[#6B0F1A]">Asif</span> &nbsp;•&nbsp; Bride: <span class="text-[#6B0F1A]">Sayma Akter</span>
+          </p>
+          <h1 class="font-script text-5xl sm:text-7xl md:text-8xl gold-shimmer py-2 leading-tight">
+            Asif &amp; Sayma Akter
+          </h1>
+        </div>
+
+        <!-- Continuous 2D Vector SVG Bangladeshi Wedding Celebration Scene -->
+        <div class="wedding-scene-frame mt-6 mx-auto max-w-4xl rounded-2xl overflow-hidden shadow-2xl border-4 border-[#D4AF37] bg-gradient-to-b from-[#1e0a14] via-[#4a0e1e] to-[#2c120b] relative">
+          <!-- Hanging Stage Fairy Lights & Garlands inside Scene -->
+          <svg id="wedding-svg-scene" viewBox="0 0 960 440" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="stageGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFE699" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="carpetGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#6B0F1A"/>
+                <stop offset="50%" stop-color="#9B111E"/>
+                <stop offset="100%" stop-color="#6B0F1A"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Night Sky Stars & Fairy Lights -->
+            <rect width="960" height="330" fill="url(#stageGlow)"/>
+            <g class="scene-twinkle">
+              <circle cx="90" cy="45" r="2.5" fill="#FFF3B0"/>
+              <circle cx="210" cy="30" r="2" fill="#FFD166"/>
+              <circle cx="370" cy="52" r="2.5" fill="#FFF3B0"/>
+              <circle cx="590" cy="36" r="2.5" fill="#FFD166"/>
+              <circle cx="750" cy="48" r="2" fill="#FFF3B0"/>
+              <circle cx="880" cy="35" r="2.5" fill="#FFD166"/>
+            </g>
+
+            <!-- Biye Bari Stage Arch in Background -->
+            <path d="M270 340 V155 C270 70 480 42 480 42 C480 42 690 70 690 155 V340" fill="#5A0B14" stroke="#D4AF37" stroke-width="5"/>
+            <path d="M295 340 V165 C295 92 480 68 480 68 C480 68 665 92 665 165 V340" fill="#7D1120" stroke="#F6D365" stroke-width="2"/>
+            <!-- Hanging Marigold Strings on Stage Arch -->
+            <g class="sway-gentle">
+              <path d="M310 110 Q395 155 480 110 Q565 155 650 110" fill="none" stroke="#FFA500" stroke-width="7" stroke-dasharray="2 8" stroke-linecap="round"/>
+              <path d="M320 124 Q395 168 480 124 Q565 168 640 124" fill="none" stroke="#E11D48" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+            </g>
+
+            <!-- Royal Red Carpet Floor -->
+            <rect x="0" y="340" width="960" height="100" fill="#2A120C"/>
+            <rect x="0" y="340" width="960" height="24" fill="url(#carpetGrad)"/>
+            <line x1="0" y1="340" x2="960" y2="340" stroke="#D4AF37" stroke-width="3"/>
+
+            <!-- Adult Guests Group (Left Side - Standing & Gossiping Happily) -->
+            <g class="crowd-gossip-left" transform="translate(85, 245)">
+              <!-- Guest 1 (Panjabi) -->
+              <circle cx="0" cy="18" r="13" fill="#8D5524"/>
+              <path d="M-14 34 Q0 28 14 34 L18 96 H-18 Z" fill="#FDE68A" stroke="#D4AF37" stroke-width="1.5"/>
+              <!-- Guest 2 (Saree) -->
+              <circle cx="42" cy="22" r="12" fill="#A5694F"/>
+              <path d="M28 38 Q42 32 56 38 L62 96 H24 Z" fill="#0F766E" stroke="#FCD34D" stroke-width="1.5"/>
+              <!-- Guest 3 (Panjabi) -->
+              <circle cx="82" cy="19" r="13" fill="#7F4F24"/>
+              <path d="M68 35 Q82 29 96 35 L99 96 H65 Z" fill="#E0F2FE" stroke="#D4AF37" stroke-width="1.5"/>
+              <!-- Chatting gesture bubble -->
+              <circle cx="22" cy="-2" r="4" fill="#FFF8EC" opacity="0.85"/>
+              <circle cx="34" cy="-8" r="5" fill="#FFF8EC" opacity="0.85"/>
+            </g>
+
+            <!-- Adult Guests Group (Right Side - Standing & Gossiping Happily) -->
+            <g class="crowd-gossip-right" transform="translate(770, 245)">
+              <!-- Guest 4 (Saree) -->
+              <circle cx="0" cy="20" r="12" fill="#8D5524"/>
+              <path d="M-14 36 Q0 30 14 36 L18 96 H-18 Z" fill="#BE185D" stroke="#FCD34D" stroke-width="1.5"/>
+              <!-- Guest 5 (Suit/Panjabi) -->
+              <circle cx="44" cy="17" r="13" fill="#6F4E37"/>
+              <path d="M30 33 Q44 27 58 33 L62 96 H26 Z" fill="#1E293B" stroke="#D4AF37" stroke-width="1.5"/>
+              <!-- Guest 6 (Saree) -->
+              <circle cx="88" cy="21" r="12" fill="#A5694F"/>
+              <path d="M74 37 Q88 31 102 37 L106 96 H70 Z" fill="#B45309" stroke="#FDE68A" stroke-width="1.5"/>
+            </g>
+
+            <!-- Children Playing Joyfully (Left & Right) -->
+            <g class="child-play-1" transform="translate(230, 290)">
+              <circle cx="0" cy="10" r="9" fill="#8D5524"/>
+              <path d="M-9 22 Q0 18 9 22 L12 52 H-12 Z" fill="#F59E0B"/>
+              <circle cx="-14" cy="-4" r="6" fill="#EC4899" opacity="0.9"/>
+              <line x1="-14" y1="2" x2="-8" y2="24" stroke="#FFF" stroke-width="1"/>
+            </g>
+            <g class="child-play-2" transform="translate(690, 290)">
+              <circle cx="0" cy="10" r="9" fill="#A5694F"/>
+              <path d="M-9 22 Q0 18 9 22 L12 52 H-12 Z" fill="#10B981"/>
+            </g>
+
+            <!-- Young Guests Running Playfully Across Stage Foreground -->
+            <g class="young-guest-run">
+              <circle cx="0" cy="296" r="10" fill="#8D5524"/>
+              <path d="M-10 308 Q0 304 10 308 L14 342 H-14 Z" fill="#F43F5E"/>
+            </g>
+
+            <!-- BRIDE (Sayma Akter) Waiting & Holding Hands on Stage -->
+            <g id="scene-bride" transform="translate(505, 222)">
+              <!-- Gold Veil / Dupatta -->
+              <path d="M-24 24 Q0 -12 24 24 L36 105 Q0 92 -32 105 Z" fill="#9B111E" stroke="#F6D365" stroke-width="2"/>
+              <!-- Head & Tikli -->
+              <circle cx="0" cy="22" r="15" fill="#B67B5B"/>
+              <circle cx="0" cy="11" r="3.5" fill="#FFD700"/>
+              <!-- Bridal Benarasi Saree -->
+              <path d="M-20 42 Q0 34 20 42 L32 118 H-28 Z" fill="#B91C1C" stroke="#FFD700" stroke-width="2"/>
+              <path d="M-16 55 L18 112" stroke="#FDE68A" stroke-width="3" stroke-dasharray="4 3"/>
+              <!-- Extended Hand to Hold Groom's Hand -->
+              <path id="bride-hand" d="M-18 56 Q-32 62 -36 66" fill="none" stroke="#B67B5B" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <!-- GROOM (Asif) Stepping Out & Walking to Join Bride -->
+            <g id="scene-groom" transform="translate(445, 214)">
+              <!-- Pagri (Royal Turban) -->
+              <path d="M-16 14 Q0 -8 16 14 L14 22 Q0 16 -14 22 Z" fill="#8B0000" stroke="#FFD700" stroke-width="2"/>
+              <circle cx="0" cy="6" r="3.5" fill="#FFD700"/>
+              <!-- Head -->
+              <circle cx="0" cy="26" r="15" fill="#8D5524"/>
+              <!-- Sherwani -->
+              <path d="M-20 44 Q0 36 20 44 L26 126 H-26 Z" fill="#FFF5E1" stroke="#D4AF37" stroke-width="2.5"/>
+              <line x1="0" y1="44" x2="0" y2="122" stroke="#D4AF37" stroke-width="2"/>
+              <!-- Stole / Shawl -->
+              <path d="M-16 44 L16 102" stroke="#8B0000" stroke-width="6" stroke-linecap="round"/>
+              <!-- Extended Hand Holding Bride's Hand -->
+              <path d="M18 64 Q30 70 36 74" fill="none" stroke="#8D5524" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Decorated Groom's Wedding Car (Arrival Sequence) -->
+            <g id="wedding-car" transform="translate(-260, 275)">
+              <!-- Car Body -->
+              <path d="M15 48 L35 18 Q45 8 70 8 H145 Q168 8 180 22 L205 46 H220 Q232 46 232 58 V74 H8 V56 Q8 48 15 48 Z" fill="#FFFDF7" stroke="#D4AF37" stroke-width="3"/>
+              <!-- Windows -->
+              <path d="M46 20 H102 V44 H32 Z" fill="#334155"/>
+              <path d="M110 20 H158 L182 44 H110 Z" fill="#334155"/>
+              <!-- Marigold & Rose Garland Decoration on Car Hood -->
+              <path d="M168 44 Q195 54 222 46" fill="none" stroke="#FFA500" stroke-width="6" stroke-dasharray="2 6" stroke-linecap="round"/>
+              <path d="M22 44 Q90 62 165 44" fill="none" stroke="#E11D48" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+              <!-- Wheels -->
+              <circle cx="54" cy="76" r="17" fill="#1E293B" stroke="#D4AF37" stroke-width="3"/>
+              <circle cx="54" cy="76" r="6" fill="#D4AF37"/>
+              <circle cx="176" cy="76" r="17" fill="#1E293B" stroke="#D4AF37" stroke-width="3"/>
+              <circle cx="176" cy="76" r="6" fill="#D4AF37"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ANIMATED PHOTO CARD
+         ========================================================= -->
+    <section id="photo-card-section" class="py-12 px-4">
+      <div class="max-w-md mx-auto text-center">
+        <p class="uppercase tracking-[0.25em] text-xs font-semibold text-[#8B0000] mb-4">
+          Together Forever
+        </p>
+        <div class="floral-photo-card mx-auto p-4 sm:p-5 rounded-3xl">
+          <div class="floral-corner floral-tl">✿</div>
+          <div class="floral-corner floral-tr">✿</div>
+          <div class="floral-corner floral-bl">✿</div>
+          <div class="floral-corner floral-br">✿</div>
+          <div class="rounded-2xl overflow-hidden border-2 border-[#D4AF37] bg-[#FFF8EC]">
+            <img
+              src="assets/couple-placeholder.svg"
+              alt="Asif and Sayma Akter Wedding Portrait"
+              class="w-full h-auto object-cover block"
+            >
+          </div>
+          <p class="mt-4 font-script text-3xl text-[#6B0F1A]">Asif &amp; Sayma Akter</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. LIVE WEDDING COUNTDOWN TIMER (17 DECEMBER 2026)
+         ========================================================= -->
+    <section id="countdown-section" class="py-12 px-4">
+      <div class="max-w-3xl mx-auto floral-border-box rounded-3xl p-6 sm:p-10 text-center">
+        <p class="uppercase tracking-[0.28em] text-xs font-semibold text-[#8B0000] mb-1">
+          Counting Down To The Big Day
+        </p>
+        <h2 class="font-script text-4xl sm:text-5xl text-[#6B0F1A] mb-2">
+          17 December 2026
+        </h2>
+
+        <div id="countdown-grid" class="grid grid-cols-4 gap-3 sm:gap-6 mt-7 max-w-xl mx-auto">
+          <div class="countdown-tile">
+            <span id="cd-days" class="countdown-num">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-tile">
+            <span id="cd-hours" class="countdown-num">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-tile">
+            <span id="cd-minutes" class="countdown-num">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-tile">
+            <span id="cd-seconds" class="countdown-num">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. INVITATION MESSAGE
+         ========================================================= -->
+    <section id="invitation-section" class="py-12 px-4">
+      <div class="max-w-3xl mx-auto floral-border-box rounded-3xl p-8 sm:p-12 text-center">
+        <div class="text-2xl text-[#D4AF37] mb-3">✦ ❀ ✦</div>
+        <h2 class="font-script text-4xl sm:text-5xl text-[#6B0F1A] mb-6">
+          Royal Wedding Invitation
+        </h2>
+        <p class="text-lg sm:text-xl leading-relaxed text-[#3B2A20]">
+          With the blessings of Almighty Allah and our beloved families, we joyfully invite you and your family to grace the auspicious wedding ceremony of
+          <strong class="text-[#6B0F1A]">Asif</strong> and <strong class="text-[#6B0F1A]">Sayma Akter</strong>.
+        </p>
+        <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#5A3A29]">
+          Your gracious presence, warm wishes, and prayers will fill our celebration with eternal joy and make this cherished day truly unforgettable.
+        </p>
+        <p class="mt-6 font-heading text-sm uppercase tracking-[0.22em] text-[#8B0000] font-semibold">
+          Thursday, 17 December 2026
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. VENUE & GOOGLE MAPS INTEGRATION
+         ========================================================= -->
+    <section id="venue-section" class="py-12 pb-20 px-4">
+      <div class="max-w-4xl mx-auto floral-border-box rounded-3xl p-6 sm:p-10 text-center">
+        <p class="uppercase tracking-[0.28em] text-xs font-semibold text-[#8B0000] mb-1">
+          Wedding Venue
+        </p>
+        <h2 class="font-script text-4xl sm:text-5xl text-[#6B0F1A] mb-3">
+          Mirpur 1 City Mahal Community Center
+        </h2>
+        <p class="text-base sm:text-lg text-[#5A3A29] mb-6">
+          Mirpur 1, Dhaka, Bangladesh &bull; 17 December 2026
+        </p>
+
+        <div class="map-royal-frame rounded-2xl overflow-hidden shadow-xl">
+          <iframe
+            title="Mirpur 1 City Mahal Community Center Map"
+            src="https://maps.google.com/maps?q=City%20Mahal%20Community%20Center%20Mirpur%201%20Dhaka&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="380"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
