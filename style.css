@@ -21,18 +21,15 @@ html {
 }
 
 body {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Lora', Georgia, serif;
   background-color: var(--ivory);
   color: var(--brown);
   margin: 0;
 }
 
-.font-script {
-  font-family: 'Great Vibes', cursive;
-}
-
+.font-display,
 .font-heading {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', Georgia, serif;
 }
 
 /* Gold Shimmer Text */
@@ -137,8 +134,11 @@ body {
 }
 
 .gate-crest {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 4.5vw, 2.75rem);
   color: var(--gold-light);
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
@@ -270,9 +270,12 @@ body {
 }
 
 .letter-names {
-  font-family: 'Great Vibes', cursive;
-  font-size: 2rem;
-  margin-top: 4px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 1.45rem;
+  margin-top: 6px;
 }
 
 .letter-date {
