@@ -36,7 +36,69 @@ function initAutoPreloader() {
   setTimeout(() => {
     stage.classList.add('preloader-done');
     document.body.style.overflow = '';
+    initAutoScroll();
   }, 4100);
+}
+
+/**
+ * 1b. Very Slow Auto-Scroll After Preloader (Stops Immediately on User Scroll)
+ */
+function initAutoScroll() {
+  let active = true;
+  let accumY = window.scrollY;
+  const speedPerFrame = 0.45; // ~27px/sec at 60fps
+
+  function stopAutoScroll() {
+    if (!active) return;
+    active = false;
+    window.removeEventListener('wheel', stopAutoScroll);
+    window.removeEventListener('touchstart', stopAutoScroll);
+    window.removeEventListener('touchmove', stopAutoScroll);
+    window.removeEventListener('mousedown', onMouseDown);
+    window.removeEventListener('keydown', onKeyDown);
+  }
+
+  function onMouseDown(e) {
+    // Stop if user clicks scrollbar or drags
+    if (e.clientX >= document.documentElement.clientWidth - 20) {
+      stopAutoScroll();
+    }
+  }
+
+  function onKeyDown(e) {
+    const keys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
+    if (keys.includes(e.key)) {
+      stopAutoScroll();
+    }
+  }
+
+  window.addEventListener('wheel', stopAutoScroll, { passive: true });
+  window.addEventListener('touchstart', stopAutoScroll, { passive: true });
+  window.addEventListener('touchmove', stopAutoScroll, { passive: true });
+  window.addEventListener('mousedown', onMouseDown, { passive: true });
+  window.addEventListener('keydown', onKeyDown);
+
+  function step() {
+    if (!active) return;
+
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (window.scrollY >= maxScroll - 1) {
+      stopAutoScroll();
+      return;
+    }
+
+    // If external scroll jumped, user scrolled
+    if (Math.abs(window.scrollY - accumY) > 6) {
+      stopAutoScroll();
+      return;
+    }
+
+    accumY += speedPerFrame;
+    window.scrollTo(0, Math.round(accumY));
+    requestAnimationFrame(step);
+  }
+
+  requestAnimationFrame(step);
 }
 
 /**
