@@ -1,7 +1,25 @@
 /* =====================================================================
-   Asif & Sayma Akter — Royal Wedding Invitation Scripts
+   Asif & Sayma — Royal Wedding Invitation Scripts
    Pure Vanilla JavaScript (Zero Dependencies)
    ===================================================================== */
+
+(function redirectAndroidInAppToChrome() {
+  const ua = navigator.userAgent || '';
+  const isAndroid = /Android/i.test(ua);
+  const isInAppBrowser = /\bwv\b|FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Messenger|Line\/|MicroMessenger|Snapchat/i.test(ua);
+
+  if (isAndroid && isInAppBrowser && location.protocol.startsWith('http')) {
+    if (sessionStorage.getItem('chrome_intent_tried')) return;
+    sessionStorage.setItem('chrome_intent_tried', '1');
+
+    const scheme = location.protocol.replace(':', '');
+    const pathAndQuery = `${location.host}${location.pathname}${location.search}${location.hash}`;
+    const fallback = encodeURIComponent(location.href);
+    window.location.replace(
+      `intent://${pathAndQuery}#Intent;scheme=${scheme};package=com.android.chrome;S.browser_fallback_url=${fallback};end`
+    );
+  }
+})();
 
 document.addEventListener('DOMContentLoaded', () => {
   initAutoPreloader();
