@@ -63,8 +63,8 @@ function initAutoPreloader() {
  */
 function initAutoScroll() {
   let active = true;
-  let accumY = window.scrollY;
-  const speedPerFrame = 0.45; // ~27px/sec at 60fps
+  let accumY = window.scrollY || window.pageYOffset || 0;
+  const speedPerFrame = 0.5; // ~30px/sec at 60fps
 
   function stopAutoScroll() {
     if (!active) return;
@@ -77,7 +77,6 @@ function initAutoScroll() {
   }
 
   function onMouseDown(e) {
-    // Stop if user clicks scrollbar or drags
     if (e.clientX >= document.documentElement.clientWidth - 20) {
       stopAutoScroll();
     }
@@ -99,20 +98,15 @@ function initAutoScroll() {
   function step() {
     if (!active) return;
 
+    const currentY = window.scrollY || window.pageYOffset || 0;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    if (window.scrollY >= maxScroll - 1) {
-      stopAutoScroll();
-      return;
-    }
-
-    // If external scroll jumped, user scrolled
-    if (Math.abs(window.scrollY - accumY) > 6) {
+    if (currentY >= maxScroll - 1) {
       stopAutoScroll();
       return;
     }
 
     accumY += speedPerFrame;
-    window.scrollTo(0, Math.round(accumY));
+    window.scrollTo({ top: accumY, left: 0, behavior: 'instant' });
     requestAnimationFrame(step);
   }
 
